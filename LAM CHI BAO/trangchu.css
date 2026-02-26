@@ -1,0 +1,148 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #eef6fb;
+}
+
+/* HEADER */
+.header {
+    background: #1e88e5;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 50px;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+nav ul li:hover {
+    color: #ffd700;
+}
+
+/* BANNER */
+.banner {
+    height: 450px;
+    background: linear-gradient(to right, #ffe0b2, #ffd180);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.banner-content h2 {
+    font-size: 40px;
+    color: red;
+}
+
+.banner-content h1 {
+    font-size: 55px;
+    color: #1565c0;
+    margin: 15px 0;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    background: #1e88e5;
+    color: white;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background: #1565c0;
+}
+
+/* NEWS BAR */
+.news-bar {
+    background: #29b6f6;
+    color: white;
+    padding: 8px;
+    font-weight: bold;
+}
+
+/* PARTNERS */
+.partners {
+    padding: 50px;
+    text-align: center;
+}
+
+.partners h2 {
+    margin-bottom: 30px;
+    color: #1e88e5;
+}
+
+.partner-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    width: 280px;
+}
+
+.card img,
+.card video {
+    width: 100%;
+    height: 450px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* FLOATING BUTTON */
+.floating-menu {
+    position: fixed;
+    right: 20px;
+    top: 40%;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.float-btn {
+    width: 50px;
+    height: 50px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+nav ul li a {
+    text-decoration: none;   /* bỏ gạch chân */
+    color: white;            /* màu chữ */
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    color: yellow;           /* đổi màu khi rê chuột */
+}

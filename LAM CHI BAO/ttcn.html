@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thông Tin Cá Nhân</title>
+
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg,#0a2a66,#0044cc);
+    color:white;
+}
+
+/* HEADER */
+.header{
+    background:#002b80;
+    padding:15px 30px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:22px;
+    font-weight:bold;
+    color:gold;
+}
+
+.logout-btn{
+    background:gold;
+    border:none;
+    padding:8px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.logout-btn:hover{
+    background:white;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1000px;
+    margin:40px auto;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    color:#333;
+    padding:20px;
+    border-radius:12px;
+    margin-bottom:25px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.card h2{
+    color:#0044cc;
+    margin-bottom:15px;
+}
+
+.balance{
+    font-size:24px;
+    font-weight:bold;
+    color:#e60000;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+button{
+    background:#0044cc;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+button:hover{
+    background:gold;
+    color:black;
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="logo">KFC88 - Tài khoản</div>
+
+    <div style="display:flex; gap:10px;">
+        <button class="home-btn" onclick="goHome()">Trang chủ</button>
+        <button class="logout-btn" onclick="logout()">Đăng xuất</button>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- THÔNG TIN CÁ NHÂN -->
+    <div class="card">
+        <h2>👤 Thông Tin Cá Nhân</h2>
+        <p>Email: <span id="userEmail"></span></p>
+        <p>Số dư hiện tại: <span class="balance" id="balance">0</span> VNĐ</p>
+    </div>
+
+    <!-- NẠP TIỀN -->
+    <div class="card">
+        <h2>💰 Nạp Tiền</h2>
+        <input type="number" id="depositAmount" placeholder="Nhập số tiền muốn nạp">
+        <button onclick="showDeposit()">Nạp tiền</button>
+
+        <!-- Ảnh sẽ hiện ra ở đây -->
+        <div id="depositImageBox" style="display:none; margin-top:15px; text-align:center;">
+            <img src="qr.jpg" alt="QR Nạp Tiền" style="max-width:250px; border-radius:10px; box-shadow:0 5px 15px rgba(0,0,0,0.3);">
+            <p style="margin-top:10px; font-weight:bold;">Quét mã để thanh toán</p>
+        </div>
+    </div>
+
+    <!-- RÚT TIỀN -->
+    <div class="card">
+        <h2>💸 Rút Tiền</h2>
+        <input type="number" id="withdrawAmount" placeholder="Nhập số tiền muốn rút">
+        <button onclick="withdraw()">Rút tiền</button>
+    </div>
+
+</div>
+
+<script>
+    
+function showDeposit() {
+
+    const amount = Number(document.getElementById("depositAmount").value);
+
+    if (amount <= 0) {
+        alert("Vui lòng nhập số tiền hợp lệ!");
+        return;
+    }
+
+    document.getElementById("depositImageBox").style.display = "block";
+}
+// Lấy email
+const email = localStorage.getItem("userEmail");
+if(!email){
+    window.location.href = "login.html";
+}
+document.getElementById("userEmail").innerText = email;
+
+// Lấy số dư
+let balance = localStorage.getItem("balance");
+if(!balance){
+    balance = 0;
+    localStorage.setItem("balance",0);
+}
+document.getElementById("balance").innerText = Number(balance).toLocaleString();
+
+// Nạp tiền
+function deposit(){
+    let amount = Number(document.getElementById("depositAmount").value);
+    if(amount <= 0){
+        alert("Vui lòng nhập số tiền hợp lệ");
+        return;
+    }
+    balance = Number(balance) + amount;
+    localStorage.setItem("balance",balance);
+    document.getElementById("balance").innerText = balance.toLocaleString();
+    alert("Nạp tiền thành công!");
+}
+
+// Rút tiền
+function withdraw(){
+    let amount = Number(document.getElementById("withdrawAmount").value);
+    if(amount <= 0){
+        alert("Vui lòng nhập số tiền hợp lệ");
+        return;
+    }
+    if(amount > balance){
+        alert("Số dư không đủ!");
+        return;
+    }
+    balance = Number(balance) - amount;
+    localStorage.setItem("balance",balance);
+    document.getElementById("balance").innerText = balance.toLocaleString();
+    alert("Rút tiền thành công!");
+}
+function goHome(){
+    window.location.href = "trangchu.html";
+}
+// Đăng xuất
+function logout(){
+    localStorage.removeItem("userEmail");
+    window.location.href = "trangchu.html";
+}
+</script>
+
+</body>
+</html>
